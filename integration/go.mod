@@ -15,7 +15,7 @@ require (
 	github.com/altessa-s/go-tlsutils v0.3.1
 	github.com/altessa-s/go-tlsutils/providers/s3 v0.0.0-00010101000000-000000000000
 	github.com/altessa-s/go-tlsutils/providers/vault v0.0.0-00010101000000-000000000000
-	github.com/aws/aws-sdk-go-v2 v1.48.2
+	github.com/aws/aws-sdk-go-v2 v1.49.0
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.116.2
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/crypto v0.59.0
