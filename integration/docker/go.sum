@@ -34,8 +34,8 @@ github.com/alecthomas/units v0.0.0-20190717042225-c3de453c63f4/go.mod h1:ybxpYRF
 github.com/alecthomas/units v0.0.0-20190924025748-f65c72e2690d/go.mod h1:rBZYJk541a8SKzHPHnH3zbiI+7dagKZ0cgpgrD7Fyho=
 github.com/altessa-s/go-atlas-core v0.5.0 h1:62qY3UBV/XzvWH0NGo3irAusUdk9L9NHgd0vc4uGLkQ=
 github.com/altessa-s/go-atlas-core v0.5.0/go.mod h1:fTed9AwAGyFzpnax72VrBez6dHsSJS/iLJKBiPGievw=
-github.com/altessa-s/go-atlas-net v0.6.0 h1:ioFTRU1NBdDV7TSzEhGFy/d+6+phn1QUvyzPRhX5sz0=
-github.com/altessa-s/go-atlas-net v0.6.0/go.mod h1:NPE3qiDeUpEeM3EvbuLcv/RyoFPaEYDntfly+8Gesq4=
+github.com/altessa-s/go-atlas-net v0.6.1 h1:pOjJlzawn4afwC8tfUgu2kR0mojXBCMs+IDKllu+4Jk=
+github.com/altessa-s/go-atlas-net v0.6.1/go.mod h1:NPE3qiDeUpEeM3EvbuLcv/RyoFPaEYDntfly+8Gesq4=
 github.com/antihax/optional v1.0.0/go.mod h1:uupD/76wgC+ih3iEmQUL+0Ugr19nfwCT1kdvxnR2qWY=
 github.com/apache/thrift v0.12.0/go.mod h1:cp2SuWMxlEZw2r+iP2GNCdIi4C1qmUzdZFSVb+bacwQ=
 github.com/apache/thrift v0.13.0/go.mod h1:cp2SuWMxlEZw2r+iP2GNCdIi4C1qmUzdZFSVb+bacwQ=
