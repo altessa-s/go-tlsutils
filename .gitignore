@@ -53,3 +53,11 @@ tmp/
 # Fixture exceptions
 !/testdata/*.pem
 !/testdata/*.key
+
+# Working notes: kept on the local disk only, never committed.
+/TODO.md
+/PLAN*.md
+/HANDOFF*.md
+/BACKLOG*.md
+/ROADMAP.md
+/TECHDEBT*.md
