@@ -10,7 +10,7 @@ replace github.com/altessa-s/go-tlsutils => ../..
 
 require (
 	github.com/altessa-s/go-atlas-core v0.5.0
-	github.com/altessa-s/go-tlsutils v0.3.1
+	github.com/altessa-s/go-tlsutils v0.3.2
 	github.com/aws/aws-sdk-go-v2 v1.49.1
 	github.com/aws/aws-sdk-go-v2/config v1.33.26
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.118.0
