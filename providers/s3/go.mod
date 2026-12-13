@@ -2,7 +2,7 @@ module github.com/altessa-s/go-tlsutils/providers/s3
 
 go 1.27.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 // Development: build against the root module in this checkout. Consumers
 // ignore this directive; releases require a tagged root version above.
@@ -35,5 +35,5 @@ require (
 	github.com/aws/smithy-go v1.28.11 // indirect
 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
 )
