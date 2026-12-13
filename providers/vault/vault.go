@@ -211,6 +211,10 @@ func (v *Vault) init() {
 	if v.options.ipSubjectAlternativeNames != nil {
 		v.cc.CertConfig.IPSubjectAlternativeNames = v.options.ipSubjectAlternativeNames
 	}
+
+	if v.options.uriSubjectAlternativeNames != nil {
+		v.cc.CertConfig.URISubjectAlternativeNames = v.options.uriSubjectAlternativeNames
+	}
 }
 
 func (v *Vault) issuer() *vault.Issuer {

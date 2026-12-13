@@ -119,6 +119,7 @@ func TestGetCertificate_IssuesFromVaultPKI(t *testing.T) {
 		tlsvault.WithCommonName("svc.example.com"),
 		tlsvault.WithSubjectAlternativeNames(" alt.example.com", "alt.example.com"),
 		tlsvault.WithIPSubjectAlternativeNames("10.0.0.7"),
+		tlsvault.WithURISubjectAlternativeNames("spiffe://example.com/ns/web/sa/svc", " spiffe://example.com/ns/web/sa/svc"),
 		tlsvault.WithRenewBefore(time.Minute),
 		tlsvault.WithLogger(slog.New(slog.DiscardHandler)),
 	)
@@ -136,6 +137,8 @@ func TestGetCertificate_IssuesFromVaultPKI(t *testing.T) {
 	require.Equal(t, []string{"s.static"}, f.tokens)
 	require.Contains(t, f.csrs[0].DNSNames, "alt.example.com")
 	require.True(t, f.csrs[0].IPAddresses[0].Equal(net.ParseIP("10.0.0.7")))
+	require.Len(t, f.csrs[0].URIs, 1, "a repeated URI SAN is requested once")
+	require.Equal(t, "spiffe://example.com/ns/web/sa/svc", f.csrs[0].URIs[0].String())
 	f.mu.Unlock()
 
 	// The certificate is cached: a client-certificate request reuses it.
@@ -273,6 +276,11 @@ func TestNew_OptionErrors(t *testing.T) {
 
 	_, err := tlsvault.New(tlsvault.WithIPSubjectAlternativeNames("not-an-ip"))
 	require.ErrorIs(t, err, tlsvault.ErrInvalidIP)
+
+	for _, uri := range []string{"", "billing", "/ns/web/sa/svc", "spiffe://", "://example.com"} {
+		_, err = tlsvault.New(tlsvault.WithURISubjectAlternativeNames(uri))
+		require.ErrorIs(t, err, tlsvault.ErrInvalidURI, uri)
+	}
 
 	for _, endpoint := range []string{
 		"://bad", "", "vault.example.com", "vault:8200", "ftp://vault:8200", "https://user:pw@vault:8200", "https://vault:8200?x=1",
