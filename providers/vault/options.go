@@ -11,6 +11,7 @@ import (
 	"log/slog"
 	"net"
 	"net/url"
+	"strings"
 	"time"
 
 	"github.com/altessa-s/go-atlas-net/urlx"
@@ -31,6 +32,9 @@ var (
 	// ErrNilHandshakeInfo is returned by [Vault.GetCertificate] and
 	// [Vault.GetClientCertificate] when called with nil handshake info.
 	ErrNilHandshakeInfo = errors.New("nil handshake info")
+	// ErrInvalidURI is returned by [WithURISubjectAlternativeNames] when a
+	// value is not an absolute URI.
+	ErrInvalidURI = errors.New("invalid URI")
 )
 
 // Token represents a renewable Vault authentication token.
@@ -51,17 +55,18 @@ func NewToken(initial string, ttl, renewBefore time.Duration) *Token {
 }
 
 type options struct {
-	vc                        *vaultApi.Client
-	endpoint                  *url.URL `opt:"-"`
-	commonName                string
-	cacheDir                  string
-	role                      string
-	subjectAlternativeNames   []string
-	ipSubjectAlternativeNames []net.IP      `optgen:"parseip,err=ErrInvalidIP"`
-	renewBefore               time.Duration `optgen:"default=time.Minute*10"`
-	token                     any           `opt:"-"`
-	logger                    *slog.Logger
-	ocspStapler               tlsutils.OCSPStapler `optgen:"notnil"`
+	vc                         *vaultApi.Client
+	endpoint                   *url.URL `opt:"-"`
+	commonName                 string
+	cacheDir                   string
+	role                       string
+	subjectAlternativeNames    []string
+	ipSubjectAlternativeNames  []net.IP      `optgen:"parseip,err=ErrInvalidIP"`
+	uriSubjectAlternativeNames []*url.URL    `opt:"-"`
+	renewBefore                time.Duration `optgen:"default=time.Minute*10"`
+	token                      any           `opt:"-"`
+	logger                     *slog.Logger
+	ocspStapler                tlsutils.OCSPStapler `optgen:"notnil"`
 }
 
 // WithEndpoint sets the Vault server endpoint URL.
@@ -98,6 +103,39 @@ func WithRenewableToken(t *Token) Option {
 		}
 
 		o.token = t
+
+		return nil
+	}
+}
+
+// WithURISubjectAlternativeNames puts URI Subject Alternative Names into the
+// certificate signing request, for example the SPIFFE ID of a workload
+// (spiffe://example.org/ns/default/sa/billing). Vault signs them when the PKI
+// role allows them in allowed_uri_sans and reads the SANs from the request
+// (use_csr_sans, the default). Each value must be an absolute URI; it returns
+// [ErrInvalidURI] otherwise. Repeated values are kept once.
+func WithURISubjectAlternativeNames(v ...string) Option {
+	return func(o *options) error {
+		uris := make([]*url.URL, 0, len(v))
+		seen := make(map[string]bool, len(v))
+
+		for _, s := range v {
+			u, err := url.Parse(strings.TrimSpace(s))
+			if err != nil || u.Scheme == "" || (u.Host == "" && u.Opaque == "") {
+				return coreerrs.Wrapf(ErrInvalidURI, "%q", s)
+			}
+
+			if seen[u.String()] {
+				continue
+			}
+
+			seen[u.String()] = true
+			uris = append(uris, u)
+		}
+
+		if len(uris) > 0 {
+			o.uriSubjectAlternativeNames = uris
+		}
 
 		return nil
 	}
