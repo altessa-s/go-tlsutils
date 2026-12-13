@@ -17,3 +17,21 @@ Package `tlsvault` provides a HashiCorp Vault PKI engine certificate provider. G
 `WithRenewableToken` returns `ErrInvalidToken` for a nil token or an empty initial token. `Close` is safe whether or not the token
 ever authenticated. `GetCertificate` and `GetClientCertificate` return `ErrNilHandshakeInfo` for nil handshake info; info built outside
 a live handshake (no context) is accepted and stapling runs under the default timeout.
+
+## Subject Alternative Names
+
+`WithSubjectAlternativeNames`, `WithIPSubjectAlternativeNames` and `WithURISubjectAlternativeNames` put DNS, IP and URI
+SANs into the certificate signing request. Vault signs them when the PKI role allows them and reads the SANs from the
+request (`use_csr_sans`, the default). A URI SAN carries a workload identity such as a SPIFFE ID; the role lists it in
+`allowed_uri_sans`:
+
+```go
+provider, err := tlsvault.New(
+	tlsvault.WithVc(client),
+	tlsvault.WithRole("billing"),
+	tlsvault.WithCommonName("billing.default.svc"),
+	tlsvault.WithURISubjectAlternativeNames("spiffe://example.org/ns/default/sa/billing"),
+)
+```
+
+`WithURISubjectAlternativeNames` returns `ErrInvalidURI` for a value that is not an absolute URI.
