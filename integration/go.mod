@@ -15,7 +15,7 @@ require (
 	github.com/altessa-s/go-tlsutils v0.3.2
 	github.com/altessa-s/go-tlsutils/providers/s3 v0.0.0-00010101000000-000000000000
 	github.com/altessa-s/go-tlsutils/providers/vault v0.0.0-00010101000000-000000000000
-	github.com/aws/aws-sdk-go-v2 v1.49.1
+	github.com/aws/aws-sdk-go-v2 v1.51.0
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.118.0
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/crypto v0.61.0
@@ -39,7 +39,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/sso v1.40.0 // indirect
 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.45.0 // indirect
 	github.com/aws/aws-sdk-go-v2/service/sts v1.56.1 // indirect
-	github.com/aws/smithy-go v1.29.0 // indirect
+	github.com/aws/smithy-go v1.31.0 // indirect
 	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
 	github.com/fsnotify/fsnotify v1.10.1 // indirect
 	github.com/go-jose/go-jose/v4 v4.1.7 // indirect
