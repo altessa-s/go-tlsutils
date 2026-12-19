@@ -1,5 +1,5 @@
-github.com/altessa-s/go-atlas-core v0.5.0 h1:62qY3UBV/XzvWH0NGo3irAusUdk9L9NHgd0vc4uGLkQ=
-github.com/altessa-s/go-atlas-core v0.5.0/go.mod h1:fTed9AwAGyFzpnax72VrBez6dHsSJS/iLJKBiPGievw=
+github.com/altessa-s/go-atlas-core v0.5.1 h1:JbJJJgc4wvDpnh53Kwm0sHe5P4XMgcpgaCMeuIYbKF0=
+github.com/altessa-s/go-atlas-core v0.5.1/go.mod h1:xasLuuDx+CHeXOfW1EW3ZTLxeHay6oUuQrMN+FNJkoM=
 github.com/aws/aws-sdk-go-v2 v1.49.1 h1:JzGbKNAFBhJKsO0zT6XjHwOGtKpWU2WoQBA9frs/8Qg=
 github.com/aws/aws-sdk-go-v2 v1.49.1/go.mod h1:Lv3znSd2Ifs7tuw9jT40tYvtFTH72fG6nnxdDzf+RZQ=
 github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.30 h1:ULfQHRKZ397PYQfjD3onMvalTt1LT/gQ10/FaCyg3Es=

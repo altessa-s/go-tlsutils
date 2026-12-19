@@ -22,7 +22,7 @@ require (
 )
 
 require (
-	github.com/altessa-s/go-atlas-core v0.5.0 // indirect
+	github.com/altessa-s/go-atlas-core v0.5.1 // indirect
 	github.com/altessa-s/go-atlas-net v0.6.1 // indirect
 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.30 // indirect
 	github.com/aws/aws-sdk-go-v2/config v1.33.26 // indirect

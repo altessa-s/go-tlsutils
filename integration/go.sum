@@ -26,8 +26,8 @@ github.com/alecthomas/template v0.0.0-20190718012654-fb15b899a751/go.mod h1:LOuy
 github.com/alecthomas/units v0.0.0-20151022065526-2efee857e7cf/go.mod h1:ybxpYRFXyAe+OPACYpWeL0wqObRcbAqCMya13uyzqw0=
 github.com/alecthomas/units v0.0.0-20190717042225-c3de453c63f4/go.mod h1:ybxpYRFXyAe+OPACYpWeL0wqObRcbAqCMya13uyzqw0=
 github.com/alecthomas/units v0.0.0-20190924025748-f65c72e2690d/go.mod h1:rBZYJk541a8SKzHPHnH3zbiI+7dagKZ0cgpgrD7Fyho=
-github.com/altessa-s/go-atlas-core v0.5.0 h1:62qY3UBV/XzvWH0NGo3irAusUdk9L9NHgd0vc4uGLkQ=
-github.com/altessa-s/go-atlas-core v0.5.0/go.mod h1:fTed9AwAGyFzpnax72VrBez6dHsSJS/iLJKBiPGievw=
+github.com/altessa-s/go-atlas-core v0.5.1 h1:JbJJJgc4wvDpnh53Kwm0sHe5P4XMgcpgaCMeuIYbKF0=
+github.com/altessa-s/go-atlas-core v0.5.1/go.mod h1:xasLuuDx+CHeXOfW1EW3ZTLxeHay6oUuQrMN+FNJkoM=
 github.com/altessa-s/go-atlas-net v0.6.1 h1:pOjJlzawn4afwC8tfUgu2kR0mojXBCMs+IDKllu+4Jk=
 github.com/altessa-s/go-atlas-net v0.6.1/go.mod h1:NPE3qiDeUpEeM3EvbuLcv/RyoFPaEYDntfly+8Gesq4=
 github.com/antihax/optional v1.0.0/go.mod h1:uupD/76wgC+ih3iEmQUL+0Ugr19nfwCT1kdvxnR2qWY=
