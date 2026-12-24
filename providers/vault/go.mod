@@ -9,7 +9,7 @@ toolchain go1.27.5
 replace github.com/altessa-s/go-tlsutils => ../..
 
 require (
-	github.com/altessa-s/go-atlas-core v0.5.0
+	github.com/altessa-s/go-atlas-core v0.5.1
 	github.com/altessa-s/go-atlas-net v0.6.1
 	github.com/altessa-s/go-tlsutils v0.3.2
 	github.com/hashicorp/vault/api v1.23.0
