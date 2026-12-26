@@ -9,7 +9,7 @@ toolchain go1.27.5
 replace github.com/altessa-s/go-tlsutils => ../
 
 require (
-	github.com/altessa-s/go-atlas-core v0.5.0
+	github.com/altessa-s/go-atlas-core v0.5.2
 	github.com/altessa-s/go-tlsutils v0.3.2
 	github.com/spiffe/go-spiffe/v2 v2.10.0
 	github.com/stretchr/testify v1.12.1
@@ -20,7 +20,7 @@ require (
 	github.com/Microsoft/go-winio v0.6.4 // indirect
 	github.com/go-jose/go-jose/v4 v4.1.9 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
-	golang.org/x/net v0.64.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261026165753-2ffab32bce7e // indirect

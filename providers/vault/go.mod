@@ -9,8 +9,8 @@ toolchain go1.27.5
 replace github.com/altessa-s/go-tlsutils => ../..
 
 require (
-	github.com/altessa-s/go-atlas-core v0.5.0
-	github.com/altessa-s/go-atlas-net v0.6.1
+	github.com/altessa-s/go-atlas-core v0.5.2
+	github.com/altessa-s/go-atlas-net v0.6.2
 	github.com/altessa-s/go-tlsutils v0.3.2
 	github.com/hashicorp/vault/api v1.23.0
 	github.com/johanbrandhorst/certify v1.9.0
@@ -35,8 +35,8 @@ require (
 	github.com/sirupsen/logrus v1.10.2 // indirect
 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
-	golang.org/x/crypto v0.61.0 // indirect
-	golang.org/x/net v0.64.0 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
