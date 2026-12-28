@@ -92,14 +92,12 @@ func (oversizedBodyClient) HeadObject(context.Context, *s3.HeadObjectInput, ...f
 	return &s3.HeadObjectOutput{ETag: aws.String(`"etag"`)}, nil
 }
 
-// TestNew_DefaultS3ClientError forces awsconfig.LoadDefaultConfig to fail by
-// pointing the shared config file at a directory, pinning that New wraps and
-// surfaces the default client construction error instead of panicking or
-// masking it. t.Setenv forbids t.Parallel, so this test runs serially.
+// TestNew_DefaultS3ClientError checks configuration failures before any S3 request.
+// SDK releases may silently ignore unreadable shared files. An invalid retry
+// mode fails during environment parsing independently of the host configuration.
 func TestNew_DefaultS3ClientError(t *testing.T) {
-	dir := t.TempDir()
-	t.Setenv("AWS_CONFIG_FILE", dir)
-	t.Setenv("AWS_SHARED_CREDENTIALS_FILE", dir)
+	t.Setenv("AWS_RETRY_MODE", "invalid-retry-mode")
+	t.Setenv("AWS_EC2_METADATA_DISABLED", "true")
 
 	_, err := tlss3.New("my-bucket", "certs/server.crt", "certs/server.key", "")
 	require.Error(t, err)
